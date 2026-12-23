@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="description" content="A little Christmas magic, just for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #f3d27a; --ink: #eef3ff; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  body {
+    background: radial-gradient(ellipse at 50% 38%, #1c2c5a 0%, #0c1533 45%, #050816 100%);
+    background-color: #050816;
+  }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  main {
+    position: relative; z-index: 1;
+    height: 100%; height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: max(14px, env(safe-area-inset-top)) 18px max(14px, env(safe-area-inset-bottom));
+    cursor: pointer;
+  }
+
+  #bowl {
+    display: block;
+    width: min(92vw, 52vh, 520px); height: auto;
+    outline: none;
+    opacity: 0; animation: fadeIn 2.2s ease .1s forwards;
+  }
+
+  .footer {
+    display: grid; place-items: center; text-align: center;
+    min-height: 10.5rem; max-width: 34rem; width: 100%; margin-top: .6rem;
+  }
+  .footer > * { grid-area: 1 / 1; }
+
+  .hint {
+    font-style: italic; font-size: 1.2rem; opacity: .8;
+    animation: pulse 2.8s ease-in-out infinite;
+    transition: opacity .8s ease;
+  }
+  .hint.gone { opacity: 0 !important; animation: none; }
+
+  .message {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 1.8s ease, transform 1.8s ease;
+  }
+  .message.show { opacity: 1; transform: none; }
+  .message h1 {
+    margin: 0; font-family: 'Great Vibes', cursive; font-weight: 400;
+    font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.1;
+    color: var(--gold); text-shadow: 0 0 18px rgba(243, 210, 122, .35);
+  }
+  .message p { margin: .45rem 0 0; font-size: clamp(1.05rem, 3.6vw, 1.28rem); line-height: 1.45; }
+  .message .sig { font-style: italic; opacity: .85; }
+  .message .more { font-size: .9rem; opacity: .5; font-style: italic; margin-top: .7rem; }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="stage">
+
+  <svg id="bowl" viewBox="0 0 400 440" tabindex="0" role="button"
+       aria-label="A glass bowl of water. Press to drop a petal into it.">
+    <defs>
+      <radialGradient id="glassBack" cx="50%" cy="58%" r="55%">
+        <stop offset="0" stop-color="#9fc8ff" stop-opacity=".03"/>
+        <stop offset="1" stop-color="#cfe3ff" stop-opacity=".16"/>
+      </radialGradient>
+      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7cc6e6" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#173f78" stop-opacity=".78"/>
+      </linearGradient>
+      <radialGradient id="warmGrad">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glowGrad">
+        <stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/>
+        <stop offset=".35" stop-color="#ffd98a" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="petalGrad" cx="30%" cy="50%" r="85%">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".45" stop-color="#ffdbe6"/>
+        <stop offset="1" stop-color="#ef8fb0"/>
+      </radialGradient>
+      <linearGradient id="fish0" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffeaa8"/>
+        <stop offset=".45" stop-color="#ffb13b"/>
+        <stop offset="1" stop-color="#d9661c"/>
+      </linearGradient>
+      <linearGradient id="fish1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd6c8"/>
+        <stop offset=".45" stop-color="#ff7a59"/>
+        <stop offset="1" stop-color="#c13d2c"/>
+      </linearGradient>
+      <linearGradient id="fish2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".5" stop-color="#d6ebff"/>
+        <stop offset="1" stop-color="#8fb2e0"/>
+      </linearGradient>
+      <linearGradient id="baseGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e9d39a"/>
+        <stop offset="1" stop-color="#8a6a2e"/>
+      </linearGradient>
+      <clipPath id="inside"><circle cx="200" cy="245" r="146"/></clipPath>
+      <clipPath id="surfaceClip"><ellipse cx="200" cy="150" rx="111" ry="10"/></clipPath>
+      <filter id="softGlow" x="-300%" y="-300%" width="700%" height="700%">
+        <feGaussianBlur stdDeviation="1.6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="8"/>
+      </filter>
+    </defs>
+
+    <!-- shadow + stand -->
+    <ellipse cx="200" cy="416" rx="120" ry="12" fill="#000" opacity=".45" filter="url(#blur8)"/>
+    <ellipse cx="200" cy="404" rx="48" ry="9" fill="url(#baseGrad)"/>
+    <ellipse cx="200" cy="401" rx="40" ry="5" fill="#f6e7bd" opacity=".35"/>
+
+    <!-- back of the glass -->
+    <path d="M124,110 A155,155 0 1,0 276,110 Z" fill="url(#glassBack)"/>
+
+    <!-- water -->
+    <rect x="40" y="150" width="320" height="270" clip-path="url(#inside)" fill="url(#waterGrad)"/>
+    <circle cx="200" cy="370" r="120" fill="url(#warmGrad)" clip-path="url(#inside)"/>
+
+    <!-- petals, fish, sparkles -->
+    <g id="actors"></g>
+    <g id="fx"></g>
+
+    <!-- front water tint + surface -->
+    <rect x="40" y="150" width="320" height="270" clip-path="url(#inside)" fill="#8fd0ef" opacity=".1"/>
+    <ellipse id="surface" cx="200" cy="150" rx="111" ry="10"
+             fill="#c4e8ff" fill-opacity=".2" stroke="#e8f6ff" stroke-opacity=".5" stroke-width="1.2"/>
+    <g id="ripples" clip-path="url(#surfaceClip)"></g>
+
+    <!-- front of the glass -->
+    <path d="M144.4,110 A146,146 0 1,0 255.6,110" fill="none" stroke="#dbe9ff" stroke-opacity=".14" stroke-width="1.5"/>
+    <path d="M124,110 A155,155 0 1,0 276,110" fill="none" stroke="#d7e8ff" stroke-opacity=".55" stroke-width="2.5"/>
+    <path d="M70,198 A138,138 0 0,0 80,314" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="8" stroke-linecap="round"/>
+    <path d="M74,212 A138,138 0 0,0 79,262" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M319,176 A138,138 0 0,1 336,221" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="200" cy="110" rx="76" ry="10" fill="none" stroke="#eef5ff" stroke-opacity=".7" stroke-width="3"/>
+
+    <!-- holly -->
+    <g transform="translate(250 402)">
+      <path d="M0,0 C6,-7 16,-9 27,-6 C23,-2 25,2 29,4 C18,9 7,7 0,0Z" fill="#1f6b3a" transform="rotate(-18)"/>
+      <path d="M0,0 C6,-7 16,-9 27,-6 C23,-2 25,2 29,4 C18,9 7,7 0,0Z" fill="#185a30" transform="scale(-1 1) rotate(-30)"/>
+      <path d="M0,0 C6,-7 16,-9 27,-6 C23,-2 25,2 29,4 C18,9 7,7 0,0Z" fill="#23773f" transform="rotate(-70) scale(.8)"/>
+      <circle cx="-1" cy="-3" r="4.2" fill="#c8102e"/>
+      <circle cx="5" cy="2" r="4" fill="#b30d27"/>
+      <circle cx="-5" cy="3" r="3.8" fill="#d0142f"/>
+      <circle cx="-2.2" cy="-4.4" r="1.2" fill="#fff" opacity=".6"/>
+      <circle cx="3.8" cy=".7" r="1.1" fill="#fff" opacity=".55"/>
+    </g>
+  </svg>
+
+  <div class="footer">
+    <p class="hint" id="hint">tap the bowl to drop a petal</p>
+    <div class="message" id="message" aria-live="polite">
+      <h1 id="greeting">Merry Christmas</h1>
+      <p id="note"></p>
+      <p class="sig" id="sig"></p>
+      <p class="more">keep tapping &mdash; every petal becomes a fish</p>
+    </div>
+  </div>
+</main>
+
+<script>
+const CONFIG = {
+  name: '',          
+  from: '',          
+  message: 'Wishing you a warm Christmas ' +
+           'and a new year full of little bits of magic.',
+  maxFish: 14,
+};
+/* ===================================================================== */
+
+const params = new URLSearchParams(location.search);
+const friend = (params.get('to') || CONFIG.name || '').trim().slice(0, 40);
+const sender = (params.get('from') || CONFIG.from || '').trim().slice(0, 40);
+document.getElementById('greeting').textContent = friend ? `Merry Christmas, ${friend}` : 'Merry Christmas';
+document.getElementById('note').textContent = CONFIG.message;
+document.getElementById('sig').textContent = sender ? `with love, ${sender}` : '';
+if (friend) document.title = `Merry Christmas, ${friend}`;
+
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('bowl');
+const layerActors = document.getElementById('actors');
+const layerFx = document.getElementById('fx');
+const layerRipples = document.getElementById('ripples');
+const surface = document.getElementById('surface');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const el = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+
+/* Bowl geometry (SVG units) */
+const G = { cx: 200, cy: 245, rIn: 146, water: 150, top: 180, swim: { cx: 200, cy: 268, r: 100 } };
+const floorAt = x => G.cy + Math.sqrt(Math.max(0, G.rIn ** 2 - (x - G.cx) ** 2));
+
+/* Petal and fish bodies share the same path structure so one can morph into the other */
+const PETAL = [[-12,0],[-12,-8],[-4,-11],[4,-9],[10,-7],[14,-3],[16,0],[14,3],[10,7],[4,9],[-4,11],[-12,8],[-12,0]];
+const FISH  = [[-14,0],[-10,-4],[-4,-9],[4,-8],[11,-7],[16,-3],[17,0],[16,3],[11,7],[4,8],[-4,9],[-10,4],[-14,0]];
+function shapePath(k) {
+  const p = PETAL.map((a, i) => `${lerp(a[0], FISH[i][0], k).toFixed(2)},${lerp(a[1], FISH[i][1], k).toFixed(2)}`);
+  return `M${p[0]} C${p[1]} ${p[2]} ${p[3]} C${p[4]} ${p[5]} ${p[6]} C${p[7]} ${p[8]} ${p[9]} C${p[10]} ${p[11]} ${p[12]}Z`;
+}
+const TAIL = 'M-13,0 C-17,-3 -21,-8 -25,-9.5 C-22.5,-4 -22.5,4 -25,9.5 C-21,8 -17,3 -13,0Z';
+const FIN_TOP = 'M-3,-8.4 C0,-14 6,-13 8.5,-7.4Z';
+const FIN_BOT = 'M-1,8.4 C1,12 5,12 6,7.6Z';
+const VEIN = 'M-10,0 C-3,-1 6,-1 14,0';
+const SHINE = 'M-6,-5.2 C0,-7.4 8,-6.4 13,-3.2';
+
+let actors = [];
+let fx = [];
+let messageShown = false;
+
+class Actor {
+  constructor(x) {
+    this.x0 = x; this.x = x; this.y = -12; this.vy = 0; this.t = 0;
+    this.state = 'drop';
+    this.s = rand(1.05, 1.35);
+    this.phase = rand(0, Math.PI * 2);
+    this.rot = rand(-60, 60); this.spin = rand(-100, 100);
+    this.face = 1;
+    const fill = `url(#fish${Math.floor(Math.random() * 3)})`;
+
+    this.g = el('g', {}, layerActors);
+    this.glow = el('circle', { r: 0, fill: 'url(#glowGrad)' }, this.g);
+    this.body = el('g', {}, this.g);
+    this.tail = el('path', { d: TAIL, fill, opacity: 0 }, this.body);
+    this.finT = el('path', { d: FIN_TOP, fill, opacity: 0 }, this.body);
+    this.finB = el('path', { d: FIN_BOT, fill, opacity: 0 }, this.body);
+    this.petal = el('path', { fill: 'url(#petalGrad)' }, this.body);
+    this.fish = el('path', { fill, opacity: 0 }, this.body);
+    this.vein = el('path', { d: VEIN, fill: 'none', stroke: '#fff', 'stroke-opacity': .6, 'stroke-width': .8 }, this.body);
+    this.shine = el('path', { d: SHINE, fill: 'none', stroke: '#fff', 'stroke-width': .9, 'stroke-linecap': 'round', opacity: 0 }, this.body);
+    this.eye = el('circle', { cx: 11, cy: -2.2, r: 1.5, fill: '#14213d', opacity: 0 }, this.body);
+    this.setShape(0);
+    this.render();
+  }
+
+  setShape(k) {
+    const d = shapePath(k);
+    this.petal.setAttribute('d', d);
+    this.fish.setAttribute('d', d);
+  }
+
+  vanish() {
+    if (this.state === 'vanish') return;
+    this.state = 'vanish'; this.t = 0;
+    sparkleBurst(this.x, this.y, 18);
+  }
+
+  update(dt) {
+    this.t += dt;
+    switch (this.state) {
+      case 'drop': {                         // drifting down through the air
+        this.vy = Math.min(this.vy + 260 * dt, 110);
+        this.y += this.vy * dt;
+        this.x = this.x0 + 10 * Math.sin(this.phase + this.t * 2.2);
+        this.rot += this.spin * dt;
+        if (this.y >= G.water) {
+          this.y = G.water; this.x0 = this.x;
+          ripple(this.x);
+          this.state = 'float'; this.t = 0;
+        }
+        break;
+      }
+      case 'float': {                        // resting on the surface for a moment
+        this.y = G.water + 1.5 * Math.sin(this.t * 6);
+        this.rot += this.spin * dt * .25;
+        if (this.t > .8) { this.state = 'sink'; this.t = 0; }
+        break;
+      }
+      case 'sink': {                         // sinking slowly, rocking like a leaf
+        const floor = floorAt(this.x) - 16 * this.s;
+        const remaining = floor - this.y;
+        this.y += (7 + 24 * clamp(remaining / 80, 0, 1)) * dt;
+        const w = this.phase + this.t * 1.4;
+        this.x = this.x0 + 16 * (Math.sin(w) - Math.sin(this.phase));
+        this.rot = lerp(this.rot, 28 * Math.cos(w), Math.min(1, dt * 2));
+        if (remaining < 1.5) {
+          this.state = 'transform'; this.t = 0;
+          this.rotStart = this.rot; this.yStart = this.y;
+          sparkleBurst(this.x, this.y, 12);
+        }
+        break;
+      }
+      case 'transform': {                    // petal glows and becomes a fish
+        const D = 2.6;
+        const p = clamp(this.t / D, 0, 1);
+        const k = easeInOut(p);
+        this.setShape(k);
+        this.petal.setAttribute('opacity', 1 - k);
+        this.vein.setAttribute('stroke-opacity', .6 * (1 - k));
+        this.fish.setAttribute('opacity', k);
+        const f = clamp((p - .45) / .55, 0, 1);
+        for (const part of [this.tail, this.finT, this.finB, this.eye]) part.setAttribute('opacity', f * .95);
+        this.shine.setAttribute('opacity', f * .5);
+        this.rot = lerp(this.rotStart, 0, k);
+        this.y = this.yStart - 12 * k;
+        this.glow.setAttribute('r', (36 * Math.sin(Math.PI * p)).toFixed(2));
+        if (p > .5 && !this.burst2) { this.burst2 = true; sparkleBurst(this.x, this.y, 22); }
+        if (p >= 1) {
+          this.state = 'swim'; this.t = 0;
+          this.glow.setAttribute('r', 0);
+          this.heading = Math.random() < .5 ? rand(-1.2, -.4) : rand(-2.7, -1.9);
+          this.speed = rand(24, 38);
+          this.turn = 0; this.turnTarget = 0;
+          this.faceTarget = 1; this.wig = 0;
+          if (!messageShown) showMessage();
+        }
+        break;
+      }
+      case 'swim': {
+        const S = G.swim;
+        if (Math.random() < dt * .6) this.turnTarget = rand(-1.4, 1.4);
+        this.turn += (this.turnTarget - this.turn) * Math.min(1, dt * 1.5);
+        this.heading += this.turn * dt;
+
+        const dx = this.x - S.cx, dy = (this.y - S.cy) * 1.15, d = Math.hypot(dx, dy);
+        if (d > S.r * .7) {
+          const want = Math.atan2(-dy, -dx);
+          this.heading += angDiff(want, this.heading) * dt * 3 * clamp((d - S.r * .7) / (S.r * .3), 0, 2);
+        }
+        if (this.y < G.top + 10) this.heading += angDiff(Math.PI / 2, this.heading) * dt * 2;
+
+        const sp = this.speed * (1 + .35 * Math.sin(this.t * .9 + this.phase));
+        const vx = Math.cos(this.heading) * sp;
+        const vy = Math.sin(this.heading) * sp * .55;
+        this.x += vx * dt; this.y += vy * dt;
+
+        if (d > S.r * 1.08) {                // hard limit so nobody leaves the bowl
+          this.x = S.cx + dx / d * S.r * 1.08;
+          this.y = S.cy + dy / d * S.r * 1.08 / 1.15;
+        }
+        this.y = Math.max(this.y, G.top);
+
+        if (Math.abs(vx) > sp * .25) this.faceTarget = Math.sign(vx);
+        this.face += (this.faceTarget - this.face) * Math.min(1, dt * 4);
+        const pitch = clamp(Math.atan2(vy, Math.abs(vx)) * 180 / Math.PI, -25, 25);
+        this.rot = lerp(this.rot, pitch, Math.min(1, dt * 3));
+
+        this.wig += dt * (6 + sp * .15);
+        this.tail.setAttribute('transform', `rotate(${(16 * Math.sin(this.wig)).toFixed(2)} -13 0)`);
+
+        if (Math.random() < dt * .12) bubble(this.x + this.face * 17 * this.s, this.y - 2);
+        break;
+      }
+      case 'vanish': {
+        const p = clamp(this.t / 1.1, 0, 1);
+        this.g.setAttribute('opacity', 1 - p);
+        this.y -= 8 * dt;
+        if (p >= 1) { this.g.remove(); this.dead = true; return; }
+        break;
+      }
+    }
+    this.render();
+  }
+
+  render() {
+    this.g.setAttribute('transform', `translate(${this.x.toFixed(2)} ${this.y.toFixed(2)})`);
+    const sx = this.face * this.s;
+    this.body.setAttribute('transform',
+      `scale(${(Math.abs(sx) < .05 ? .05 * Math.sign(sx || 1) : sx).toFixed(3)} ${this.s.toFixed(3)}) rotate(${this.rot.toFixed(2)})`);
+  }
+}
+
+/* ---------- effects ---------- */
+function ripple(x) {
+  for (const delay of [0, .3]) {
+    fx.push({ type: 'ripple', x, t: -delay,
+      el: el('ellipse', { cx: x, cy: G.water, rx: 0, ry: 0, fill: 'none', stroke: '#eaf7ff', 'stroke-width': 1.2, opacity: 0 }, layerRipples) });
+  }
+}
+function sparkleBurst(x, y, n) {
+  const colors = ['#fff7d1', '#ffe08a', '#c9ecff', '#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, Math.PI * 2), sp = rand(15, 60);
+    fx.push({ type: 'spark', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 10,
+      life: rand(.7, 1.5), t: 0, tw: rand(8, 16),
+      el: el('circle', { r: rand(.8, 2.2).toFixed(2), fill: colors[i % colors.length], filter: 'url(#softGlow)' }, layerFx) });
+  }
+}
+function bubble(x, y) {
+  const r = rand(1, 2.2);
+  fx.push({ type: 'bubble', x, y, r, t: 0,
+    el: el('circle', { r: r.toFixed(2), fill: '#ffffff', 'fill-opacity': .12, stroke: '#ffffff', 'stroke-opacity': .6, 'stroke-width': .6 }, layerFx) });
+}
+function updateFx(dt) {
+  fx = fx.filter(f => {
+    f.t += dt;
+    if (f.t < 0) return true;
+    if (f.type === 'ripple') {
+      const p = f.t / 1.5;
+      if (p >= 1) { f.el.remove(); return false; }
+      const rx = 4 + 42 * p;
+      f.el.setAttribute('rx', rx.toFixed(2));
+      f.el.setAttribute('ry', (rx * .2).toFixed(2));
+      f.el.setAttribute('opacity', (.8 * (1 - p)).toFixed(3));
+    } else if (f.type === 'spark') {
+      const p = f.t / f.life;
+      if (p >= 1) { f.el.remove(); return false; }
+      f.vx *= 1 - dt * 2; f.vy *= 1 - dt * 2; f.vy -= 10 * dt;
+      f.x += f.vx * dt; f.y += f.vy * dt;
+      f.el.setAttribute('cx', f.x.toFixed(2));
+      f.el.setAttribute('cy', f.y.toFixed(2));
+      f.el.setAttribute('opacity', ((1 - p) * (.6 + .4 * Math.sin(f.t * f.tw))).toFixed(3));
+    } else if (f.type === 'bubble') {
+      f.y -= (22 + f.r * 6) * dt;
+      f.x += Math.sin(f.t * 5) * .3;
+      if (f.y <= G.water + 3) { f.el.remove(); return false; }
+      f.el.setAttribute('cx', f.x.toFixed(2));
+      f.el.setAttribute('cy', f.y.toFixed(2));
+    }
+    return true;
+  });
+}
+
+/* ---------- interaction ---------- */
+let lastDrop = 0, interacted = false;
+function dropPetal(x) {
+  const now = performance.now();
+  if (now - lastDrop < 350) return;
+  lastDrop = now;
+  x = clamp(x ?? rand(165, 235), 150, 250);
+  actors.push(new Actor(x));
+  const alive = actors.filter(a => a.state !== 'vanish');
+  if (alive.length > CONFIG.maxFish) {
+    const oldest = actors.find(a => a.state === 'swim');
+    if (oldest) oldest.vanish();
+  }
+}
+function toSvgX(e) {
+  const m = svg.getScreenCTM();
+  if (!m) return undefined;
+  const p = svg.createSVGPoint();
+  p.x = e.clientX; p.y = e.clientY;
+  const q = p.matrixTransform(m.inverse());
+  return q.x > 90 && q.x < 310 ? q.x : undefined;
+}
+document.getElementById('stage').addEventListener('pointerdown', e => {
+  interacted = true;
+  dropPetal(toSvgX(e));
+});
+svg.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); interacted = true; dropPetal(); }
+});
+setTimeout(() => { if (!interacted) dropPetal(200); }, 3500);
+
+function showMessage() {
+  messageShown = true;
+  document.getElementById('hint').classList.add('gone');
+  document.getElementById('message').classList.add('show');
+}
+
+/* ---------- snow ---------- */
+const cv = document.getElementById('snow');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, flakes = [];
+function newFlake(anywhere) {
+  const r = rand(.6, 2.8);
+  return { x: rand(0, W), y: anywhere ? rand(0, H) : -6, r, vy: 10 + r * 13, ph: rand(0, 6.28), sw: rand(.3, 1.1), a: rand(.3, .85) };
+}
+function resize() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.min(220, Math.round(W * H / 7000 * (reduceMotion ? .3 : 1)));
+  while (flakes.length < n) flakes.push(newFlake(true));
+  flakes.length = n;
+}
+function drawSnow(dt) {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < flakes.length; i++) {
+    const f = flakes[i];
+    f.y += f.vy * dt; f.ph += dt * f.sw;
+    if (f.y > H + 6) { flakes[i] = newFlake(false); continue; }
+    ctx.beginPath();
+    ctx.arc(f.x + Math.sin(f.ph) * 5 * f.r, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+    ctx.fill();
+  }
+}
+addEventListener('resize', resize);
+resize();
+
+/* ---------- main loop ---------- */
+let last = performance.now(), time = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000);
+  last = now; time += dt;
+  for (const a of actors) a.update(dt);
+  actors = actors.filter(a => !a.dead);
+  updateFx(dt);
+  surface.setAttribute('ry', (10 + .7 * Math.sin(time * 1.3)).toFixed(2));
+  drawSnow(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
